@@ -1,0 +1,85 @@
+{
+  "model_name": "Adapted LeNet-5 (224x224)",
+  "model_slug": "lenet5_adapted",
+  "input_size": 224,
+  "batch_size": 64,
+  "num_gpus": 2,
+  "multi_gpu_dataparallel": true,
+  "best_experiment": "Exp01",
+  "best_model_size_mb": 0.24,
+  "best_roc_auc_per_class": {
+    "Bacterialblight": 0.949,
+    "Blast": 0.9026,
+    "Brownspot": 0.9698,
+    "Tungro": 1.0
+  },
+  "experiments": {
+    "Exp01": {
+      "desc": "Baseline Scratch (20 ep, ES=6)",
+      "total_params": 61496,
+      "epochs_run": 20,
+      "early_stopping_log": [
+        {
+          "phase": "Exp01-Baseline",
+          "max_epochs": 20,
+          "epochs_run": 20,
+          "patience": 6,
+          "early_stopped": false
+        }
+      ],
+      "train_time_sec": 256.65,
+      "best_val_macro_f1": 0.8946,
+      "test_loss": 0.4535,
+      "test_accuracy": 0.863,
+      "test_macro_f1": 0.8517,
+      "inference_ms_per_image": 3.389
+    },
+    "Exp02": {
+      "desc": "BN+Dropout Progressive (8+8 ep, ES=3)",
+      "total_params": 61540,
+      "epochs_run": 16,
+      "early_stopping_log": [
+        {
+          "phase": "Exp02-Stage1",
+          "max_epochs": 8,
+          "epochs_run": 8,
+          "patience": 3,
+          "early_stopped": false
+        },
+        {
+          "phase": "Exp02-Stage2",
+          "max_epochs": 8,
+          "epochs_run": 8,
+          "patience": 3,
+          "early_stopped": true
+        }
+      ],
+      "train_time_sec": 204.65,
+      "best_val_macro_f1": 0.8504,
+      "test_loss": 0.5509,
+      "test_accuracy": 0.828,
+      "test_macro_f1": 0.8184,
+      "inference_ms_per_image": 3.345
+    },
+    "Exp03": {
+      "desc": "Advanced Gen (30 ep, ES=8, Aggr Aug)",
+      "total_params": 61540,
+      "epochs_run": 26,
+      "early_stopping_log": [
+        {
+          "phase": "Exp03-AdvGen",
+          "max_epochs": 30,
+          "epochs_run": 26,
+          "patience": 8,
+          "early_stopped": true
+        }
+      ],
+      "train_time_sec": 502.1,
+      "best_val_macro_f1": 0.8781,
+      "test_loss": 0.579,
+      "test_accuracy": 0.8644,
+      "test_macro_f1": 0.8561,
+      "inference_ms_per_image": 3.289
+    }
+  }
+}

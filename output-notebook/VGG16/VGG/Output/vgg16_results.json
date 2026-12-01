@@ -1,0 +1,85 @@
+{
+  "model_name": "VGG16 (Transfer Learning)",
+  "model_slug": "vgg16",
+  "input_size": 224,
+  "batch_size": 64,
+  "num_gpus": 2,
+  "multi_gpu_dataparallel": true,
+  "best_experiment": "Exp03",
+  "best_model_size_mb": 512.24,
+  "best_roc_auc_per_class": {
+    "Bacterialblight": 0.9999,
+    "Blast": 0.9879,
+    "Brownspot": 0.9953,
+    "Tungro": 1.0
+  },
+  "experiments": {
+    "Exp01": {
+      "desc": "Feature Extraction (10 ep, ES=4)",
+      "total_params": 134276932,
+      "epochs_run": 10,
+      "early_stopping_log": [
+        {
+          "phase": "Exp01-FE",
+          "max_epochs": 10,
+          "epochs_run": 10,
+          "patience": 4,
+          "early_stopped": false
+        }
+      ],
+      "train_time_sec": 889.12,
+      "best_val_macro_f1": 0.9682,
+      "test_loss": 0.3039,
+      "test_accuracy": 0.9708,
+      "test_macro_f1": 0.967,
+      "inference_ms_per_image": 120.756
+    },
+    "Exp02": {
+      "desc": "Progressive FT (8+8 ep, ES=3)",
+      "total_params": 134276932,
+      "epochs_run": 13,
+      "early_stopping_log": [
+        {
+          "phase": "Exp02-Stage1-FE",
+          "max_epochs": 8,
+          "epochs_run": 8,
+          "patience": 3,
+          "early_stopped": false
+        },
+        {
+          "phase": "Exp02-Stage2-FT",
+          "max_epochs": 8,
+          "epochs_run": 5,
+          "patience": 3,
+          "early_stopped": true
+        }
+      ],
+      "train_time_sec": 1159.08,
+      "best_val_macro_f1": 0.9654,
+      "test_loss": 0.2969,
+      "test_accuracy": 0.9636,
+      "test_macro_f1": 0.9592,
+      "inference_ms_per_image": 122.046
+    },
+    "Exp03": {
+      "desc": "Full Unfreeze + Diff LR (20 ep, ES=6)",
+      "total_params": 134276932,
+      "epochs_run": 11,
+      "early_stopping_log": [
+        {
+          "phase": "Exp03-AdvGen",
+          "max_epochs": 20,
+          "epochs_run": 11,
+          "patience": 6,
+          "early_stopped": true
+        }
+      ],
+      "train_time_sec": 1101.21,
+      "best_val_macro_f1": 0.9743,
+      "test_loss": 0.3746,
+      "test_accuracy": 0.9723,
+      "test_macro_f1": 0.9687,
+      "inference_ms_per_image": 120.823
+    }
+  }
+}

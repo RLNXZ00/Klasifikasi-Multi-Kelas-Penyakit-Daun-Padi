@@ -3,9 +3,22 @@ Rice_Leaf_Clean_Split.zip
 Rice_Leaf_Clean_Split/
 *.zip
 
-# Model checkpoints & cache
+# Model weights & checkpoints (tidak di-push ke GitHub)
 *.pth
 *.pt
+*.ckpt
+*.h5
+*.hdf5
+*.keras
+*.safetensors
+*.onnx
+*.weights
+*.bin
+*.tflite
+*.pb
+*.pkl
+
+# Jupyter & Python cache
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
